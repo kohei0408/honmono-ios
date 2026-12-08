@@ -27,10 +27,10 @@ public struct URLSessionHTTPClient: HTTPClient {
     public init() {}
 
     public func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
-        let (data, response): (Data, URLResponse) = try await withCheckedThrowingContinuation { continuation in
+        let (data, response): (Data, URLResponse?) = try await withCheckedThrowingContinuation { continuation in
             let task = URLSession.shared.dataTask(with: request) { data, response, error in
                 if let error { continuation.resume(throwing: error); return }
-                continuation.resume(returning: (data ?? Data(), response ?? URLResponse()))
+                continuation.resume(returning: (data ?? Data(), response))
             }
             task.resume()
         }
